@@ -13,6 +13,16 @@ Official repository for the research paper:
 
 Mapless navigation using 2D LiDAR is fundamentally challenging because a single scan reports obstacle range and bearing, but cannot distinguish whether an obstacle is stationary or actively moving toward the robot. **PV-STAM** (Positional-Velocity Spatio-Temporal Attention Module) is an ultra-compact perception module (**19,968 trainable parameters**, comprising under 3% of total policy capacity) that integrates a per-sector scan-difference channel ($\Delta s_i$) with multi-head self-attention over 24 LiDAR sectors and a linear compression bottleneck ($384 \rightarrow 48$).
 
+### Demo: static vs. dynamic obstacles (Gazebo)
+
+<p align="center">
+  <a href="docs/media/pvstam_static_vs_dynamic.mp4">
+    <img src="docs/media/pvstam_static_vs_dynamic.gif" alt="SAC-R-PV-STAM navigating the training arena in Gazebo: static obstacles on the left, moving obstacles on the right" width="95%"/>
+  </a>
+  <br/>
+  <em>SAC-R-PV-STAM (seed 42) in the curriculum training arena, same policy, camera and goals on both sides. Left: obstacles static. Right: obstacles moving at 0.12 m/s (curriculum phase 6). Simulation footage, about 4&times; real time. <a href="docs/media/pvstam_static_vs_dynamic.mp4">Full 30 s video (MP4)</a>.</em>
+</p>
+
 <p align="center">
   <img src="docs/figures/Figure_01_System_Pipeline_Overview.png" alt="System Pipeline Overview" width="95%"/>
   <br/>
